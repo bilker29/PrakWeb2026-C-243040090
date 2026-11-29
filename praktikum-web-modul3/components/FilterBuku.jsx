@@ -18,7 +18,9 @@ export default function FilterBuku({ daftarBuku }) {
     <div className="mt-6 space-y-6">
       {/* Tombol Filter Kategori */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm font-medium text-slate-500 mr-1">Filter Kategori:</span>
+        <span className="mr-1 text-sm font-medium text-slate-500">
+          Filter Kategori:
+        </span>
         {kategoriList.map((kategori) => (
           <button
             key={kategori}
@@ -76,6 +78,11 @@ export default function FilterBuku({ daftarBuku }) {
                 <p className="mt-0.5 text-xs text-slate-500">
                   {buku.penulis} ({buku.tahun})
                 </p>
+                {buku.mataKuliah && (
+                  <p className="mt-2 inline-block rounded-md bg-indigo-50 px-2 py-1 text-[11px] font-medium text-indigo-700">
+                    🎓 {buku.mataKuliah}
+                  </p>
+                )}
                 <p className="mt-2 line-clamp-2 text-sm text-slate-600">
                   {buku.ringkasan}
                 </p>

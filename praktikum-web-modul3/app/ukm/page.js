@@ -4,7 +4,8 @@ import FilterUKM from '@/components/FilterUKM';
 
 export const metadata = {
   title: 'Direktori Unit Kegiatan Mahasiswa — UKM UNPAS Hub',
-  description: 'Daftar lengkap UKM resmi di lingkungan Universitas Pasundan.',
+  description:
+    'Daftar lengkap 10 UKM dan Organisasi Mahasiswa resmi di Universitas Pasundan.',
 };
 
 export default function DirektoriUKMPage() {
@@ -12,10 +13,12 @@ export default function DirektoriUKMPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900">
-          Direktori Unit Kegiatan Mahasiswa
+          Direktori UKM &amp; Organisasi Mahasiswa UNPAS
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Gunakan filter kategori atau kotak pencarian untuk menemukan UKM yang sesuai dengan minat dan bakatmu.
+          Jelajahi 10 organisasi dan Unit Kegiatan Mahasiswa resmi Universitas
+          Pasundan — gunakan filter bidang atau kotak pencarian untuk menemukan
+          kegiatan yang sesuai dengan minatmu.
         </p>
       </div>
 

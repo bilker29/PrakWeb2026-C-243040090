@@ -78,13 +78,13 @@ Pada Modul 3, seluruh materi praktikum laboratorium (**BacaKampus**) dan **Tugas
    - `Kontak` (`/kontak`)
 2. **Katalog Perpustakaan Mini (Materi & Latihan In-Lab)**:
    - **Nested Layout 1 (`app/buku/layout.js`)**: Banner informasi peminjaman buku yang tampil persisten.
-   - **Katalog & Filter Buku (`components/FilterBuku.jsx`)**: [Latihan 2] Client Component untuk memfilter 6 kategori buku secara reaktif.
-   - **Dynamic Route 1 (`app/buku/[id]/page.js`)**: Membaca parameter asynchronous `await params` (standar Next.js 16), `generateStaticParams()`, tombol simpan daftar baca interaktif (`TombolSimpan.jsx`), dan validasi rute 404 via `notFound()`.
-   - **Halaman Kontak (`app/kontak/page.js`)**: [Latihan 1] Informasi jadwal piket dan kontak pustakawan.
+   - **Katalog & Filter Buku (`components/FilterBuku.jsx`)**: [Latihan 2] Client Component untuk memfilter 13 buku referensi yang terhubung langsung ke seluruh 10 mata kuliah aktif KRS berdasarkan kategori (`Semua`, `Pemrograman`, `Web`, `UI/UX`, `Sistem`, `Umum`).
+   - **Dynamic Route 1 (`app/buku/[id]/page.js`)**: Membaca parameter asynchronous `await params` (standar Next.js 16), `generateStaticParams()`, menampilkan info mata kuliah terkait & jadwalnya, tombol simpan daftar baca interaktif (`TombolSimpan.jsx`), dan validasi rute 404 via `notFound()`.
+   - **Halaman Kontak (`app/kontak/page.js`)**: [Latihan 1] Informasi jam pelayanan kampus (`Senin - Jumat 08.00 - 16.30 WIB`, `Istirahat 12.00 - 13.00 WIB`), alamat Setiabudi No. 193, dan kontak `+62 851-1706-1962`.
 3. **Direktori Unit Kegiatan Mahasiswa (Tugas Terstruktur)**:
    - **Nested Layout 2 (`app/ukm/layout.js`)**: Banner pengumuman Open Recruitment terpadu UKM UNPAS.
-   - **Direktori & Pencarian UKM (`components/FilterUKM.jsx`)**: Client Component dilengkapi filter kategori bidang UKM dan kotak pencarian teks langsung (*live search*).
-   - **Dynamic Route 2 (`app/ukm/[id]/page.js`)**: Halaman detail profil UKM lengkap dengan sejarah, slogan, jadwal latihan, lokasi sekretariat, rekam jejak prestasi, dan tombol registrasi minat (`TombolMinatUKM.jsx`).
+   - **Direktori & Pencarian UKM (`components/FilterUKM.jsx`)**: Client Component dilengkapi filter bidang dan kotak pencarian langsung (*live search*) untuk 10 UKM & Ormawa resmi Universitas Pasundan (BEM, DKM, LPM Jumpa, Menwa, LISMA, Mapak Alam, KSR, Pramuka, KOM, dan Kopma).
+   - **Dynamic Route 2 (`app/ukm/[id]/page.js`)**: Halaman detail profil UKM lengkap dengan deskripsi kegiatan, slogan, unit/divisi/program, lokasi sekretariat, jadwal layanan, dan tombol registrasi minat (`TombolMinatUKM.jsx`).
    - **Panduan Pendaftaran UKM (`app/panduan/page.js`)**: 4 langkah alur pendaftaran anggota baru beserta FAQ.
 4. **Halaman 404 Custom (`app/not-found.js`)**:
    Halaman error kustom terpadu saat rute, ID buku, atau ID UKM tidak ditemukan.

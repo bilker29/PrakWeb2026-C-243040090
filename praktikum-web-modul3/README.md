@@ -24,8 +24,8 @@ Seluruh materi praktikum (Latihan 1 & 2) serta **Tugas Terstruktur** telah diint
 Sistem perutean modern berbasis direktori (`app/`):
 - `app/layout.js`: **Root Layout** wajib yang membungkus seluruh halaman dengan bilah navigasi `<Navbar />`, `<main>`, dan `<footer>`.
 - `app/page.js`: Halaman Beranda utama dengan Hero Banner terpadu, tombol navigasi cepat, rekomendasi buku, dan sorotan UKM unggulan.
-- `app/tentang/page.js`: Halaman informasi profil layanan, jam operasional, dan lokasi fisik ruang baca.
-- `app/kontak/page.js`: **[Latihan 1]** Halaman kontak pustakawan dan informasi saluran layanan.
+- `app/tentang/page.js`: Halaman informasi profil layanan kampus, cakupan koleksi referensi 10 mata kuliah KRS, jam pelayanan (`Senin - Jumat 08.00 - 16.30 WIB`, `Istirahat 12.00 - 13.00 WIB`), dan alamat Kampus Setiabudi No. 193.
+- `app/kontak/page.js`: **[Latihan 1]** Halaman kontak resmi kampus (`+62 851-1706-1962`), alamat Setiabudi No. 193 Bandung, dan jadwal jam pelayanan.
 - `app/panduan/page.js`: Halaman panduan 4 langkah alur pendaftaran anggota baru UKM kampus beserta FAQ.
 - `app/buku/layout.js`: **Nested Layout 1** khusus rute `/buku` yang menyematkan banner informasi peminjaman buku perpustakaan secara persisten.
 - `app/buku/page.js`: Halaman katalog buku perpustakaan mini dilengkapi komponen filter interaktif.
@@ -59,7 +59,7 @@ Sistem perutean modern berbasis direktori (`app/`):
 - Tombol kategori aktif disorot dengan warna `bg-slate-900 text-white`.
 
 ### 📌 3. Tugas Terstruktur: Direktori Unit Kegiatan Mahasiswa (UKM UNPAS Hub)
-Terintegrasi langsung di dalam `praktikum-web-modul3` dan memenuhi 100% spesifikasi rubrik:
+Terintegrasi langsung di dalam `praktikum-web-modul3` memuat 10 UKM & Ormawa resmi Universitas Pasundan (**BEM, DKM, LPM Jumpa, Menwa, LISMA, Mapak Alam, KSR, Pramuka, KOM, dan Kopma**) serta memenuhi 100% spesifikasi rubrik:
 1. **Root Layout & Active Link**: Terpasang di `app/layout.js` dan `components/Navbar.jsx` menggunakan `usePathname()`.
 2. **Minimal 3 Halaman Statis**: Tersedia 4 halaman statis (`/`, `/tentang`, `/kontak`, `/panduan`).
 3. **1 Nested Layout**: Menggunakan `app/ukm/layout.js` (dan `app/buku/layout.js`).
@@ -128,8 +128,8 @@ praktikum-web-modul3/
 │   ├── TombolMinatUKM.jsx      # [Tugas] Client Component tombol registrasi minat
 │   └── TombolSimpan.jsx        # Client Component tombol simpan daftar baca
 ├── data/
-│   ├── buku.js                 # Dataset lokal katalog buku
-│   └── ukm.js                  # Dataset lokal UKM kampus UNPAS
+│   ├── buku.js                 # Dataset 13 buku referensi terkait 10 mata kuliah KRS
+│   └── ukm.js                  # Dataset 10 UKM & Ormawa resmi Universitas Pasundan
 ├── jsconfig.json               # Konfigurasi path alias @/*
 ├── next.config.mjs             # Konfigurasi Next.js 16 & Turbopack
 └── package.json                # Manifes dependensi & skrip Next.js 16

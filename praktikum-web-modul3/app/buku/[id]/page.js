@@ -70,9 +70,26 @@ export default async function DetailBukuPage({ params }) {
 
         <p className="mt-6 leading-relaxed text-slate-700">{buku.ringkasan}</p>
 
-        <div className="mt-5 rounded-lg bg-slate-50 p-4 text-sm text-slate-600">
-          <strong className="text-slate-800">Lokasi Rak:</strong>{' '}
-          {buku.lokasiRak}
+        {/* Informasi Mata Kuliah & Lokasi Rak */}
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {buku.mataKuliah && (
+            <div className="rounded-lg bg-indigo-50/70 p-4 text-sm text-indigo-950 border border-indigo-100">
+              <strong className="block text-indigo-900">
+                Mata Kuliah Terkait:
+              </strong>
+              <span className="mt-0.5 block font-medium">{buku.mataKuliah}</span>
+              {buku.jadwalKuliah && (
+                <span className="mt-1 block text-xs text-indigo-700">
+                  {buku.jadwalKuliah}
+                </span>
+              )}
+            </div>
+          )}
+
+          <div className="rounded-lg bg-slate-50 p-4 text-sm text-slate-600 border border-slate-100">
+            <strong className="block text-slate-800">Lokasi Rak:</strong>
+            <span className="mt-0.5 block">{buku.lokasiRak}</span>
+          </div>
         </div>
 
         <div className="mt-6 border-t border-slate-100 pt-6">
