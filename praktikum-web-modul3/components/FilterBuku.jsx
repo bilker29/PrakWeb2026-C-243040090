@@ -1,4 +1,3 @@
-// components/FilterBuku.jsx
 'use client';
 
 import { useState } from 'react';
@@ -26,11 +25,10 @@ export default function FilterBuku({ daftarBuku }) {
             key={kategori}
             type="button"
             onClick={() => setKategoriAktif(kategori)}
-            className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
-              kategoriAktif === kategori
+            className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${kategoriAktif === kategori
                 ? 'bg-slate-900 text-white shadow-sm'
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
-            }`}
+              }`}
           >
             {kategori}
           </button>
@@ -63,11 +61,10 @@ export default function FilterBuku({ daftarBuku }) {
                     {buku.ikon}
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                      buku.status === 'Tersedia'
+                    className={`rounded-full px-2.5 py-1 text-xs font-medium ${buku.status === 'Tersedia'
                         ? 'bg-emerald-100 text-emerald-800'
                         : 'bg-amber-100 text-amber-800'
-                    }`}
+                      }`}
                   >
                     {buku.status}
                   </span>

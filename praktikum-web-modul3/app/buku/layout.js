@@ -1,4 +1,3 @@
-// app/buku/layout.js
 export default function BukuLayout({ children }) {
   return (
     <section className="space-y-6">

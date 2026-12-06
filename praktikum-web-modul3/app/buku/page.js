@@ -1,4 +1,3 @@
-// app/buku/page.js
 import { daftarBuku } from '@/data/buku';
 import FilterBuku from '@/components/FilterBuku';
 
@@ -15,7 +14,6 @@ export default function KatalogBukuPage() {
         Pilih salah satu buku di bawah untuk melihat ringkasan dan lokasi raknya.
       </p>
 
-      {/* Komponen Filter Buku (Client Component) */}
       <FilterBuku daftarBuku={daftarBuku} />
     </div>
   );

@@ -1,4 +1,3 @@
-// app/ukm/page.js
 import { daftarUKM } from '@/data/ukm';
 import FilterUKM from '@/components/FilterUKM';
 
@@ -22,7 +21,6 @@ export default function DirektoriUKMPage() {
         </p>
       </div>
 
-      {/* Client Component: Filter & Search UKM */}
       <FilterUKM daftarUKM={daftarUKM} />
     </div>
   );

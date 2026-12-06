@@ -1,8 +1,6 @@
-// app/ukm/layout.js
 export default function UKMLayout({ children }) {
   return (
     <section className="space-y-6">
-      {/* Banner Nested Layout */}
       <div className="rounded-2xl border border-indigo-200 bg-linear-to-r from-indigo-50 via-slate-50 to-indigo-50 p-5 shadow-xs">
         <div className="flex items-start gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white font-bold text-sm">

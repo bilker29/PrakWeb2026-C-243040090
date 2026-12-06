@@ -1,4 +1,3 @@
-// data/ukm.js
 export const daftarUKM = [
   {
     id: 'bem-unpas',

@@ -1,4 +1,3 @@
-// data/buku.js
 export const daftarBuku = [
   {
     id: 'clean-code',

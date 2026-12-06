@@ -1,4 +1,3 @@
-// app/page.js
 import Link from 'next/link';
 import { daftarBuku } from '@/data/buku';
 import { daftarUKM } from '@/data/ukm';
@@ -9,7 +8,6 @@ export default function HomePage() {
 
   return (
     <div className="space-y-12">
-      {/* Hero Banner */}
       <section className="rounded-3xl bg-slate-900 p-8 text-white shadow-sm sm:p-10">
         <span className="inline-block rounded-full bg-slate-800 px-3.5 py-1 text-xs font-semibold text-slate-200">
           Laboratorium Informatika UNPAS • Modul 3 Next.js 16
@@ -25,7 +23,6 @@ export default function HomePage() {
           Universitas Pasundan.
         </p>
 
-        {/* Quick Action Buttons */}
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/buku"

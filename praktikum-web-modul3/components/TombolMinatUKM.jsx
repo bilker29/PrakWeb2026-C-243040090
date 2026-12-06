@@ -1,4 +1,3 @@
-// components/TombolMinatUKM.jsx
 'use client';
 
 import { useState } from 'react';
@@ -22,11 +21,10 @@ export default function TombolMinatUKM({ namaUKM, jumlahAwal = 35 }) {
       <button
         type="button"
         onClick={handleToggle}
-        className={`cursor-pointer rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
-          berminat
+        className={`cursor-pointer rounded-xl px-5 py-2.5 text-sm font-semibold transition ${berminat
             ? 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs'
             : 'border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white'
-        }`}
+          }`}
       >
         {berminat ? '✓ Terdaftar di Minat Saya' : '+ Tambah ke Minat Saya'}
       </button>

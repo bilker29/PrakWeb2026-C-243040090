@@ -1,4 +1,3 @@
-// components/TombolSimpan.jsx
 'use client';
 
 import { useState } from 'react';
@@ -22,11 +21,10 @@ export default function TombolSimpan({ judulBuku }) {
       <button
         type="button"
         onClick={handleKlik}
-        className={`cursor-pointer rounded-lg px-5 py-2.5 text-sm font-semibold transition ${
-          tersimpan
+        className={`cursor-pointer rounded-lg px-5 py-2.5 text-sm font-semibold transition ${tersimpan
             ? 'bg-emerald-600 text-white hover:bg-emerald-700'
             : 'border border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white'
-        }`}
+          }`}
       >
         {tersimpan ? '✓ Tersimpan di Daftar Baca' : '+ Simpan ke Daftar Baca'}
       </button>

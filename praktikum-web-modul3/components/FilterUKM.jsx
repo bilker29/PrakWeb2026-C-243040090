@@ -1,4 +1,3 @@
-// components/FilterUKM.jsx
 'use client';
 
 import { useState } from 'react';
@@ -63,11 +62,10 @@ export default function FilterUKM({ daftarUKM }) {
               key={kat}
               type="button"
               onClick={() => setKategoriAktif(kat)}
-              className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                kategoriAktif === kat
+              className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition ${kategoriAktif === kat
                   ? 'bg-indigo-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
+                }`}
             >
               {kat}
             </button>

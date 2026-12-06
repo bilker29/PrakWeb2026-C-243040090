@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Praktikum Web Modul 4 API - KopiKampus & UKM GearHub",
+    "description": "Koleksi lengkap pengujian Route Handlers CRUD untuk KopiKampus (/api/menu) dan Tugas Terstruktur Inventaris UKM (/api/inventaris).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "KopiKampus (/api/menu)",
+      "item": [
+        {
+          "name": "1. GET Semua Menu",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/menu",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "menu"]
+            }
+          }
+        },
+        {
+          "name": "2. GET Cari Menu (cari=latte)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/menu?cari=latte",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "menu"],
+              "query": [{ "key": "cari", "value": "latte" }]
+            }
+          }
+        },
+        {
+          "name": "3. POST Tambah Menu Baru (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Caramel Macchiato\",\n  \"kategori\": \"Kopi\",\n  \"harga\": 26000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/menu",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "menu"]
+            }
+          }
+        },
+        {
+          "name": "4. POST Validasi Input Kosong (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"\",\n  \"harga\": 0\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/menu",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "menu"]
+            }
+          }
+        },
+        {
+          "name": "5. PATCH Ubah Status & Harga Menu (200 OK)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tersedia\": false,\n  \"harga\": 24000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/menu/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "menu", "1"]
+            }
+          }
+        },
+        {
+          "name": "6. DELETE Hapus Menu ID 3 (200 OK)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/menu/3",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "menu", "3"]
+            }
+          }
+        },
+        {
+          "name": "7. DELETE Cek ID Fiktif 999 (404 Not Found)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/menu/999",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "menu", "999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "UKM GearHub (/api/inventaris)",
+      "item": [
+        {
+          "name": "1. GET Semua Inventaris",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/inventaris",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "inventaris"]
+            }
+          }
+        },
+        {
+          "name": "2. GET Cari & Filter Kategori",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/inventaris?cari=kamera&kategori=Dokumentasi",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "inventaris"],
+              "query": [
+                { "key": "cari", "value": "kamera" },
+                { "key": "kategori", "value": "Dokumentasi" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. GET Detail Inventaris ID 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/inventaris/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "inventaris", "1"]
+            }
+          }
+        },
+        {
+          "name": "4. POST Tambah Barang Valid (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Tripod Carbon Pro\",\n  \"ukm\": \"LPM Jumpa\",\n  \"kategori\": \"Dokumentasi\",\n  \"jumlah\": 2,\n  \"kondisi\": \"Baik\",\n  \"lokasi\": \"Sekretariat Jumpa Lt. 2\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/inventaris",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "inventaris"]
+            }
+          }
+        },
+        {
+          "name": "5. POST Validasi Input Kosong (400 Bad Request)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"\",\n  \"ukm\": \"\",\n  \"kategori\": \"\",\n  \"jumlah\": 0\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/inventaris",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "inventaris"]
+            }
+          }
+        },
+        {
+          "name": "6. PATCH Ubah Jumlah & Status Pinjam (200 OK)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jumlah\": 5,\n  \"tersedia\": false\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/inventaris/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "inventaris", "1"]
+            }
+          }
+        },
+        {
+          "name": "7. DELETE Hapus Barang ID 6 (200 OK)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/inventaris/6",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "inventaris", "6"]
+            }
+          }
+        },
+        {
+          "name": "8. DELETE Cek ID Fiktif 999 (404 Not Found)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/inventaris/999",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "inventaris", "999"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

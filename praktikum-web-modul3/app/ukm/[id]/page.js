@@ -1,4 +1,3 @@
-// app/ukm/[id]/page.js
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { daftarUKM } from '@/data/ukm';

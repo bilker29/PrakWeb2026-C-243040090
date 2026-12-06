@@ -1,4 +1,3 @@
-// components/Navbar.jsx
 'use client';
 
 import Link from 'next/link';
@@ -33,11 +32,10 @@ export default function Navbar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium transition ${
-                    aktif
+                  className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium transition ${aktif
                       ? 'bg-slate-900 text-white'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </Link>

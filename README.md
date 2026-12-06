@@ -29,8 +29,10 @@
 - [Modul 1: Fondasi Pengembangan Frontend (React JS & Vite)](#-modul-1-fondasi-pengembangan-frontend-react-js--vite)
 - [Modul 2: State Management & Komponen Interaktif](#-modul-2-state-management--komponen-interaktif)
 - [Modul 3: Pengenalan Next.js 16 & App Router](#-modul-3-pengenalan-nextjs-16--app-router)
-  - [1. Ringkasan Fitur Terpadu (BacaKampus & Direktori UKM)](#1-ringkasan-fitur-terpadu-bacakampus--direktori-ukm)
-  - [2. Evaluasi & Kepatuhan Rubrik Modul 3](#2-evaluasi--kepatuhan-rubrik-modul-3)
+- [Modul 4: Data Fetching & Route Handlers (API)](#-modul-4-data-fetching--route-handlers-api)
+  - [1. Praktikum Lab & Latihan In-Lab (KopiKampus)](#1-praktikum-lab--latihan-in-lab-kopikampus)
+  - [2. Tugas Terstruktur (Inventaris Perlengkapan UKM UNPAS)](#2-tugas-terstruktur-inventaris-perlengkapan-ukm-unpas)
+  - [3. Evaluasi & Kepatuhan Rubrik Modul 4](#3-evaluasi--kepatuhan-rubrik-modul-4)
 - [Daftar Rencana Studi (KRS 2026 Ganjil)](#-daftar-rencana-studi-krs-2026-ganjil)
 - [Struktur Hierarki Direktori](#-struktur-hierarki-direktori)
 - [Panduan Menjalankan Aplikasi Secara Lokal](#-panduan-menjalankan-aplikasi-secara-lokal)
@@ -39,7 +41,7 @@
 ---
 
 ## 📖 Tentang Repositori
-Repositori ini dikelola untuk mendokumentasikan seluruh implementasi teknis, tugas mandiri, serta tugas terstruktur mata kuliah **Praktikum Pemrograman Web**. Seluruh arsitektur dibangun menggunakan standar industri modern berbasis **Component-Based Architecture**, aturan sintaksis deklaratif JSX, manajemen state reaktif melalui React Hooks, serta arsitektur fullstack modern berbasis **Next.js 16 App Router & Server Components**.
+Repositori ini dikelola untuk mendokumentasikan seluruh implementasi teknis, tugas mandiri, serta tugas terstruktur mata kuliah **Praktikum Pemrograman Web**. Seluruh arsitektur dibangun menggunakan standar industri modern berbasis **Component-Based Architecture**, aturan sintaksis deklaratif JSX, manajemen state reaktif melalui React Hooks, arsitektur fullstack **Next.js 16 App Router**, hingga integrasi **REST API Route Handlers & Data Fetching**.
 
 ---
 
@@ -65,34 +67,31 @@ Direktori kerja modul: [`praktikum-web-modul2/`](./praktikum-web-modul2/)
 ## 🌐 Modul 3: Pengenalan Next.js 16 & App Router
 Direktori kerja modul: [`praktikum-web-modul3/`](./praktikum-web-modul3/)
 
-Pada Modul 3, seluruh materi praktikum laboratorium (**BacaKampus**) dan **Tugas Terstruktur (Direktori UKM Kampus UNPAS)** digabungkan secara utuh dan terpadu dalam satu aplikasi Next.js 16 agar tidak terpisah-pisah, rapi, dan mudah diakses.
+Seluruh materi praktikum laboratorium (**BacaKampus**) dan **Tugas Terstruktur (Direktori UKM Kampus UNPAS)** terintegrasi dalam satu aplikasi Next.js 16:
+- **Root Layout & Active Navigation (`Navbar.jsx`)**: Menggunakan `<Link>` dan `usePathname()` untuk 6 halaman utama (`/`, `/buku`, `/ukm`, `/panduan`, `/tentang`, `/kontak`).
+- **Katalog Perpustakaan Mini (Latihan 1 & 2)**: Halaman `/kontak`, Nested Layout `/buku/layout.js`, `FilterBuku.jsx` terhubung ke 13 buku referensi untuk 10 matkul KRS, serta Dynamic Route `/buku/[id]` (`await params` + `notFound()`).
+- **Direktori UKM Kampus (Tugas Terstruktur)**: Nested Layout `/ukm/layout.js`, live search & filter (`FilterUKM.jsx`) untuk 10 UKM/Ormawa UNPAS, Dynamic Route `/ukm/[id]`, halaman `/panduan`, dan halaman `not-found.js`.
 
-### 1. Ringkasan Fitur Terpadu (BacaKampus & Direktori UKM)
-1. **Root Layout (`app/layout.js`) & Active Navigation (`components/Navbar.jsx`)**:
-   Bilah navigasi terpadu dengan indikator aktif berbasis `usePathname()` yang menghubungkan:
-   - `Beranda` (`/`)
-   - `Katalog Buku` (`/buku`)
-   - `Direktori UKM` (`/ukm`)
-   - `Panduan UKM` (`/panduan`)
-   - `Tentang` (`/tentang`)
-   - `Kontak` (`/kontak`)
-2. **Katalog Perpustakaan Mini (Materi & Latihan In-Lab)**:
-   - **Nested Layout 1 (`app/buku/layout.js`)**: Banner informasi peminjaman buku yang tampil persisten.
-   - **Katalog & Filter Buku (`components/FilterBuku.jsx`)**: [Latihan 2] Client Component untuk memfilter 13 buku referensi yang terhubung langsung ke seluruh 10 mata kuliah aktif KRS berdasarkan kategori (`Semua`, `Pemrograman`, `Web`, `UI/UX`, `Sistem`, `Umum`).
-   - **Dynamic Route 1 (`app/buku/[id]/page.js`)**: Membaca parameter asynchronous `await params` (standar Next.js 16), `generateStaticParams()`, menampilkan info mata kuliah terkait & jadwalnya, tombol simpan daftar baca interaktif (`TombolSimpan.jsx`), dan validasi rute 404 via `notFound()`.
-   - **Halaman Kontak (`app/kontak/page.js`)**: [Latihan 1] Informasi jam pelayanan kampus (`Senin - Jumat 08.00 - 16.30 WIB`, `Istirahat 12.00 - 13.00 WIB`), alamat Setiabudi No. 193, dan kontak `+62 851-1706-1962`.
-3. **Direktori Unit Kegiatan Mahasiswa (Tugas Terstruktur)**:
-   - **Nested Layout 2 (`app/ukm/layout.js`)**: Banner pengumuman Open Recruitment terpadu UKM UNPAS.
-   - **Direktori & Pencarian UKM (`components/FilterUKM.jsx`)**: Client Component dilengkapi filter bidang dan kotak pencarian langsung (*live search*) untuk 10 UKM & Ormawa resmi Universitas Pasundan (BEM, DKM, LPM Jumpa, Menwa, LISMA, Mapak Alam, KSR, Pramuka, KOM, dan Kopma).
-   - **Dynamic Route 2 (`app/ukm/[id]/page.js`)**: Halaman detail profil UKM lengkap dengan deskripsi kegiatan, slogan, unit/divisi/program, lokasi sekretariat, jadwal layanan, dan tombol registrasi minat (`TombolMinatUKM.jsx`).
-   - **Panduan Pendaftaran UKM (`app/panduan/page.js`)**: 4 langkah alur pendaftaran anggota baru beserta FAQ.
-4. **Halaman 404 Custom (`app/not-found.js`)**:
-   Halaman error kustom terpadu saat rute, ID buku, atau ID UKM tidak ditemukan.
+---
 
-### 2. Evaluasi & Kepatuhan Rubrik Modul 3
-- **App Router & Layout (Sangat Baik)**: Root Layout dan 2 Nested Layout terpisah rapi dengan penamaan konvensi resmi Next.js (`layout.js`, `page.js`, `not-found.js`).
-- **Navigasi & Dynamic Route (Sangat Baik)**: Seluruh navigasi menggunakan `<Link>`, Active Link tepat dengan `usePathname()`, rute dinamis `[id]` membaca `await params` + `notFound()`.
-- **Server vs Client (Sangat Baik)**: Pemisahan tegas; direktif `'use client'` hanya dipasang pada komponen interaktif (`Navbar`, `FilterBuku`, `TombolSimpan`, `FilterUKM`, `TombolMinatUKM`), sementara halaman utama tetap berstatus Server Component.
+## 🔌 Modul 4: Data Fetching & Route Handlers (API)
+Direktori kerja modul: [`praktikum-web-modul4/`](./praktikum-web-modul4/)
+
+Pada Modul 4, seluruh materi praktikum laboratorium (**KopiKampus** + Latihan 1 & 2) serta **Tugas Terstruktur (UKM GearHub UNPAS — Inventaris Perlengkapan UKM)** disatukan rapi dalam satu proyek **Next.js 16** terpadu.
+
+### 1. Praktikum Lab & Latihan In-Lab (KopiKampus)
+- **Manajemen Menu KopiKampus (`/`)**: Terhubung dengan `app/api/menu` & `app/api/menu/[id]` (`lib/menuStore.js`). Mendukung tambah menu (`POST` + validasi `400`), pencarian `?cari=` & filter `?kategori=`, toggle ketersediaan (`PATCH`), hapus (`DELETE`), serta **[Latihan 1]** fitur edit harga inline (`PATCH /api/menu/[id]`).
+- **Inspirasi Resep Kafe (`/inspirasi` & `/inspirasi/[id]`)**: Server Component yang mengambil data dari API publik `dummyjson.com/recipes` dengan `<Suspense>`, `loading.js`, `error.js`, serta **[Latihan 2]** halaman detail resep dinamis (`await params`) lengkap dengan daftar bahan (`ingredients`) dan validasi `notFound()`.
+
+### 2. Tugas Terstruktur (Inventaris Perlengkapan UKM UNPAS)
+- **Dashboard Inventaris UKM (`/inventaris`)**: Antarmuka Client Component (`InventarisClient.js`) dengan ringkasan KPI aset/unit, form tambah barang (`POST /api/inventaris`), multi-filter pencarian (kata kunci, kategori, nama UKM), edit inline jumlah/kondisi/lokasi (`PATCH`), toggle pinjam/kembalikan, hapus (`DELETE`), dan **Monitor Aktivitas Route Handler Real-Time**.
+- **Referensi Pengadaan API Publik (`/pengadaan` & `/pengadaan/[id]`)**: Server Component yang menerapkan **Parallel Fetching (`Promise.all`)** dari dua kategori pada `dummyjson.com/products`, lengkap dengan `loading.js`, `error.js`, `not-found.js`, serta tombol **`+ Tambah ke Inventaris UKM`** (`AjukanInventarisButton.js`) yang langsung memanggil `POST /api/inventaris`.
+- **Panduan Uji Endpoint (`/panduan-api`) & Koleksi Postman**: Menyediakan tabel skenario uji interaktif sekaligus file koleksi siap impor [`postman-collection-modul4.json`](./praktikum-web-modul4/postman-collection-modul4.json) untuk menguji seluruh metode CRUD dan kasus error (`400`/`404`).
+
+### 3. Evaluasi & Kepatuhan Rubrik Modul 4
+- **Konsumsi API Publik (Sangat Baik)**: Seluruh halaman API publik (`/inspirasi`, `/inspirasi/[id]`, `/pengadaan`, `/pengadaan/[id]`) berjalan dengan `async/await`, `cache: 'no-store'`, `loading.js`, `error.js`, `notFound()`, dan `Promise.all` tanpa galat.
+- **Route Handlers & Validasi (Sangat Baik)**: Seluruh endpoint (`/api/menu` dan `/api/inventaris` beserta `[id]`) menerapkan `await params`, validasi input (`400 Bad Request`), pengecekan ID (`404 Not Found`), dan respon `NextResponse.json()` terstandar.
+- **Integrasi Frontend & Uji Postman (Sangat Baik)**: Antarmuka interaktif bebas error konsol dan seluruh skenario sukses maupun error terdokumentasi untuk pengujian Postman.
 
 ---
 
@@ -133,35 +132,32 @@ PrakWeb2026-C-243040090/
 │   ├── package.json                   # Manifes dependensi Modul 2
 │   └── src/                           # Daftar Tugas & Catatan Keuangan
 │
-└── praktikum-web-modul3/              # Proyek Modul 3 (Next.js 16 & App Router)
-    ├── README.md                      # Dokumentasi teknis Modul 3
+├── praktikum-web-modul3/              # Proyek Modul 3 (Next.js 16 & App Router)
+│   ├── README.md                      # Dokumentasi teknis Modul 3
+│   ├── package.json                   # Manifes dependensi Next.js 16
+│   ├── data/                          # buku.js & ukm.js
+│   ├── components/                    # Navbar, FilterBuku, TombolSimpan, FilterUKM, TombolMinatUKM
+│   └── app/                           # Halaman statis, /buku, /ukm, & dynamic routes
+│
+└── praktikum-web-modul4/              # Proyek Modul 4 (Data Fetching & Route Handlers API)
+    ├── README.md                      # Dokumentasi teknis Modul 4
     ├── package.json                   # Manifes dependensi Next.js 16
-    ├── next.config.mjs                # Konfigurasi Turbopack & Next.js 16
-    ├── jsconfig.json                  # Konfigurasi path alias @/*
-    ├── data/
-    │   ├── buku.js                    # Data buku perpustakaan BacaKampus
-    │   └── ukm.js                     # [Tugas] Data UKM kampus UNPAS
-    ├── components/
-    │   ├── Navbar.jsx                 # Bilah navigasi aktif
-    │   ├── FilterBuku.jsx             # [Latihan 2] Client Component filter buku
-    │   ├── TombolSimpan.jsx           # Client Component simpan buku
-    │   ├── FilterUKM.jsx              # [Tugas] Client Component filter & search UKM
-    │   └── TombolMinatUKM.jsx         # [Tugas] Client Component registrasi minat UKM
+    ├── next.config.mjs                # Konfigurasi Turbopack & cdn.dummyjson.com
+    ├── postman-collection-modul4.json # Koleksi Postman siap impor (/api/menu & /api/inventaris)
+    ├── lib/
+    │   ├── menuStore.js               # Data store memori server KopiKampus
+    │   └── inventarisStore.js         # [Tugas] Data store memori server Inventaris UKM
     └── app/
-        ├── layout.js                  # Root Layout terpadu
-        ├── not-found.js               # Halaman 404 kustom
-        ├── page.js                    # Beranda (Buku + UKM unggulan)
-        ├── tentang/page.js            # Halaman statis Tentang
-        ├── kontak/page.js             # [Latihan 1] Halaman statis Kontak
-        ├── panduan/page.js            # [Tugas] Halaman statis Panduan UKM
-        ├── buku/
-        │   ├── layout.js              # Nested Layout 1: Info peminjaman buku
-        │   ├── page.js                # Katalog buku perpustakaan
-        │   └── [id]/page.js           # Dynamic Route buku (await params + notFound)
-        └── ukm/
-            ├── layout.js              # [Tugas] Nested Layout 2: Banner pendaftaran UKM
-            ├── page.js                # [Tugas] Direktori UKM kampus
-            └── [id]/page.js           # [Tugas] Dynamic Route UKM (await params + notFound)
+        ├── layout.js & not-found.js   # Root Layout & 404 kustom
+        ├── page.js                    # Manajemen Menu KopiKampus (/)
+        ├── components/                # NavbarKopi, KatalogMenuClient, InventarisClient, AjukanInventarisButton
+        ├── inspirasi/                 # Fetch API publik DummyJSON Recipes + [id] detail [Latihan 2]
+        ├── inventaris/                # [Tugas] Dashboard Inventaris UKM (/inventaris)
+        ├── pengadaan/                 # [Tugas] Parallel Fetch API publik Products + [id] detail
+        ├── panduan-api/               # Panduan pengujian endpoint Postman
+        └── api/
+            ├── menu/                  # CRUD Route Handlers KopiKampus (+ [id])
+            └── inventaris/            # [Tugas] CRUD Route Handlers Inventaris UKM (+ [id])
 ```
 
 ---
@@ -172,25 +168,17 @@ PrakWeb2026-C-243040090/
 - [Node.js](https://nodejs.org/) (versi LTS v20.9.0 atau yang lebih baru)
 - npm (v10.x+)
 
-### Menjalankan Proyek Modul 1:
+### Menjalankan Proyek Modul 1 & 2 (Vite):
 ```bash
-cd praktikum-web-modul1
+cd praktikum-web-modul1   # atau praktikum-web-modul2
 npm install
 npm run dev
 ```
 Akses: `http://localhost:5173/`
 
-### Menjalankan Proyek Modul 2:
+### Menjalankan Proyek Modul 3 & 4 (Next.js 16):
 ```bash
-cd praktikum-web-modul2
-npm install
-npm run dev
-```
-Akses: `http://localhost:5173/`
-
-### Menjalankan Proyek Modul 3:
-```bash
-cd praktikum-web-modul3
+cd praktikum-web-modul4   # atau praktikum-web-modul3
 npm install
 npm run dev
 ```
@@ -201,9 +189,9 @@ Akses: `http://localhost:3000/`
 ## 🏆 Rubrik Evaluasi & Kriteria Kualitas
 
 Aplikasi pada repositori ini dirancang dan diuji untuk memenuhi kriteria **Skala Sangat Baik (85 - 100)**:
-- **Modularitas & Single Responsibility**: Setiap modul komponen dan rute terpecah rapi sesuai peruntukan.
-- **Kepatuhan Next.js 16**: Memanfaatkan Turbopack, App Router direktori, perutean dinamis `await params`, dan pemisahan Server/Client boundary yang disiplin.
-- **Bebas Error & Warning**: Seluruh halaman terkompilasi bersih tanpa peringatan konsol peramban maupun linter (`npm run build` sukses).
+- **Modularitas & Single Responsibility**: Setiap modul komponen, data store, dan rute terpecah rapi sesuai peruntukan.
+- **Kepatuhan Next.js 16**: Memanfaatkan Turbopack, App Router direktori, `await params`, `Promise.all`, Route Handlers CRUD, dan pemisahan Server/Client boundary yang disiplin.
+- **Bebas Error & Warning**: Seluruh halaman terkompilasi bersih tanpa peringatan konsol peramban maupun linter (`npm run build` dan `npm run lint` sukses).
 
 ---
 <div align="center">

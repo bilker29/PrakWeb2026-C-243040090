@@ -1,4 +1,3 @@
-// app/panduan/page.js
 import Link from 'next/link';
 
 export const metadata = {

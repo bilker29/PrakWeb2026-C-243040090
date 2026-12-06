@@ -1,4 +1,3 @@
-// app/buku/[id]/page.js
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { daftarBuku } from '@/data/buku';
@@ -50,11 +49,10 @@ export default async function DetailBukuPage({ params }) {
                 {buku.kategori}
               </span>
               <span
-                className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                  buku.status === 'Tersedia'
+                className={`rounded-full px-3 py-1 text-xs font-semibold ${buku.status === 'Tersedia'
                     ? 'bg-emerald-100 text-emerald-800'
                     : 'bg-amber-100 text-amber-800'
-                }`}
+                  }`}
               >
                 {buku.status}
               </span>
