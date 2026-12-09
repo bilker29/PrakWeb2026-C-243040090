@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:3000/api/inventaris
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nama": "Tripod Carbon Pro",
+      "ukm": "LPM Jumpa",
+      "kategori": "Dokumentasi",
+      "jumlah": 2,
+      "kondisi": "Baik",
+      "lokasi": "Sekretariat Jumpa Lt. 2"
+    }
+order: 4000

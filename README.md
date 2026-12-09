@@ -5,6 +5,9 @@
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.x-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.x-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Prisma](https://img.shields.io/badge/Prisma-6.x-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![GitHub](https://img.shields.io/badge/GitHub-bilker29-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/bilker29)
@@ -33,6 +36,7 @@
   - [1. Praktikum Lab & Latihan In-Lab (KopiKampus)](#1-praktikum-lab--latihan-in-lab-kopikampus)
   - [2. Tugas Terstruktur (Inventaris Perlengkapan UKM UNPAS)](#2-tugas-terstruktur-inventaris-perlengkapan-ukm-unpas)
   - [3. Evaluasi & Kepatuhan Rubrik Modul 4](#3-evaluasi--kepatuhan-rubrik-modul-4)
+- [Modul 5: Integrasi Database (ORM & CRUD)](#-modul-5-integrasi-database-orm--crud)
 - [Daftar Rencana Studi (KRS 2026 Ganjil)](#-daftar-rencana-studi-krs-2026-ganjil)
 - [Struktur Hierarki Direktori](#-struktur-hierarki-direktori)
 - [Panduan Menjalankan Aplikasi Secara Lokal](#-panduan-menjalankan-aplikasi-secara-lokal)
@@ -92,6 +96,20 @@ Pada Modul 4, seluruh materi praktikum laboratorium (**KopiKampus** + Latihan 1 
 - **Konsumsi API Publik (Sangat Baik)**: Seluruh halaman API publik (`/inspirasi`, `/inspirasi/[id]`, `/pengadaan`, `/pengadaan/[id]`) berjalan dengan `async/await`, `cache: 'no-store'`, `loading.js`, `error.js`, `notFound()`, dan `Promise.all` tanpa galat.
 - **Route Handlers & Validasi (Sangat Baik)**: Seluruh endpoint (`/api/menu` dan `/api/inventaris` beserta `[id]`) menerapkan `await params`, validasi input (`400 Bad Request`), pengecekan ID (`404 Not Found`), dan respon `NextResponse.json()` terstandar.
 - **Integrasi Frontend & Uji Postman (Sangat Baik)**: Antarmuka interaktif bebas error konsol dan seluruh skenario sukses maupun error terdokumentasi untuk pengujian Postman.
+
+---
+
+## 🗄️ Modul 5: Integrasi Database (ORM & CRUD)
+Direktori kerja modul: [`praktikum-web-modul5/`](./praktikum-web-modul5/)
+
+Aplikasi **TaskFlow Mahasiswa** berbasis **Next.js 16 (App Router)**, **TypeScript**, **Prisma ORM v6**, dan **Supabase (PostgreSQL)** untuk manajemen tugas mahasiswa secara persisten di database cloud:
+- **Skema Database (`prisma/schema.prisma`)**: Model `Task` dengan 4 tipe data (`Int`, `String`, `Boolean`, `DateTime`) yang disinkronkan ke PostgreSQL Supabase via `npx prisma db push`.
+- **Siklus CRUD Lengkap via Server Actions (`src/app/actions.ts`)**:
+  - **Create**: Tambah tugas baru (Judul, Mata Kuliah, Prioritas, Tenggat Waktu).
+  - **Read & Search**: Menampilkan daftar tugas real-time dan pencarian kata kunci menggunakan operator `contains` (case-insensitive) pada Prisma `findMany`.
+  - **Update**: Edit detail tugas melalui modal interaktif serta toggle status selesai/belum selesai.
+  - **Delete**: Menghapus tugas permanen dari database disertai `revalidatePath("/")`.
+- **Antarmuka & Statistik**: Ringkasan total tugas, tugas aktif, progress bar persentase penyelesaian dinamis, dan notifikasi toast.
 
 ---
 
@@ -158,6 +176,18 @@ PrakWeb2026-C-243040090/
         └── api/
             ├── menu/                  # CRUD Route Handlers KopiKampus (+ [id])
             └── inventaris/            # [Tugas] CRUD Route Handlers Inventaris UKM (+ [id])
+│
+└── praktikum-web-modul5/              # Proyek Modul 5 (Next.js 16 + TypeScript + Prisma + Supabase)
+    ├── README.md                      # Dokumentasi teknis Modul 5
+    ├── package.json                   # Manifes dependensi Prisma, Lucide, Next.js 16
+    ├── prisma/
+    │   └── schema.prisma              # Skema model Task PostgreSQL
+    └── src/
+        ├── lib/prisma.ts              # Singleton Prisma Client
+        ├── components/                # Komponen UI TaskFlow (TypeScript)
+        └── app/
+            ├── actions.ts             # Server Actions CRUD & revalidatePath
+            └── page.tsx               # Halaman utama TaskFlow Mahasiswa
 ```
 
 ---
@@ -176,9 +206,9 @@ npm run dev
 ```
 Akses: `http://localhost:5173/`
 
-### Menjalankan Proyek Modul 3 & 4 (Next.js 16):
+### Menjalankan Proyek Modul 3, 4, & 5 (Next.js 16):
 ```bash
-cd praktikum-web-modul4   # atau praktikum-web-modul3
+cd praktikum-web-modul5   # atau praktikum-web-modul4 / praktikum-web-modul3
 npm install
 npm run dev
 ```

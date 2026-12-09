@@ -1,0 +1,2 @@
+$kind: collection
+description: Koleksi lengkap pengujian Route Handlers CRUD untuk KopiKampus (/api/menu) dan Tugas Terstruktur Inventaris UKM (/api/inventaris).

@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://localhost:3000/api/menu
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nama": "Caramel Macchiato",
+      "kategori": "Kopi",
+      "harga": 26000
+    }
+order: 3000

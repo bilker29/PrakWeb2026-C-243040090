@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:3000/api/menu/1
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "tersedia": false,
+      "harga": 24000
+    }
+order: 5000

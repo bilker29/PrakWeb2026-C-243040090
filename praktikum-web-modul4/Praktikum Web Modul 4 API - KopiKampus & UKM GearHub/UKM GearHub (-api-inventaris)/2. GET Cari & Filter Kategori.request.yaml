@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:3000/api/inventaris?cari=kamera&kategori=Dokumentasi
+method: GET
+queryParams:
+  cari: kamera
+  kategori: Dokumentasi
+order: 2000
