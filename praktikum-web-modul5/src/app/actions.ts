@@ -13,18 +13,17 @@ export type TaskItem = {
   createdAt: Date;
 };
 
-// 1. READ: Mengambil seluruh tugas dengan fitur pencarian (contains)
 export async function getTasks(query?: string): Promise<TaskItem[]> {
   const trimmedQuery = query?.trim() || "";
 
   return await prisma.task.findMany({
     where: trimmedQuery
       ? {
-          OR: [
-            { title: { contains: trimmedQuery, mode: "insensitive" } },
-            { course: { contains: trimmedQuery, mode: "insensitive" } },
-          ],
-        }
+        OR: [
+          { title: { contains: trimmedQuery, mode: "insensitive" } },
+          { course: { contains: trimmedQuery, mode: "insensitive" } },
+        ],
+      }
       : undefined,
     orderBy: [
       { isCompleted: "asc" },
