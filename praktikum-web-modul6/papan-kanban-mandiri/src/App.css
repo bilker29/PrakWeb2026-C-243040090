@@ -1,27 +1,273 @@
-/* src/App.css — Gaya Dasar Aplikasi Papan Kanban Tugas Mandiri */
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; background: #F3F4F6; color: #1F2937; }
-.wadah { max-width: 720px; margin: 36px auto; padding: 0 20px; }
-.header-app { margin-bottom: 20px; }
-.header-app h1 { margin: 0 0 4px; color: #1B365D; font-size: 26px; }
-.header-app p { margin: 0; color: #6B7280; font-size: 14px; }
-.kartu { background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 10px; padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-.kartu h2 { margin: 0 0 14px; font-size: 17px; color: #1B365D; }
-.baris { display: flex; gap: 8px; flex-wrap: wrap; }
-.input, .select { padding: 10px 12px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 14px; }
-.input { flex: 1; min-width: 220px; }
-.tombol { padding: 10px 16px; border: none; border-radius: 6px; background: #1B365D; color: #FFF; font-weight: bold; cursor: pointer; font-size: 14px; }
-.tombol:disabled { background: #9CA3AF; cursor: not-allowed; }
-.tombol-filter { background: #E5E7EB; color: #374151; padding: 6px 12px; font-size: 13px; }
-.tombol-filter.aktif { background: #1B365D; color: #FFFFFF; }
-.tombol-hapus { background: #DC2626; padding: 6px 10px; font-size: 12px; }
-.daftar-tugas { list-style: none; padding: 0; margin: 14px 0 0; }
-.item-tugas { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #E5E7EB; }
-.item-tugas .judul-tugas { flex: 1; font-size: 14px; }
-.item-tugas .selesai { text-decoration: line-through; color: #9CA3AF; }
-.badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: bold; }
-.badge-Tinggi { background: #FEE2E2; color: #991B1B; }
-.badge-Sedang { background: #FEF3C7; color: #92400E; }
-.badge-Rendah { background: #DCFCE7; color: #166534; }
-.galat { color: #DC2626; font-size: 12px; margin: 6px 0 0; }
-.kosong { text-align: center; color: #6B7280; font-style: italic; padding: 16px 0; }
+/* src/App.css — Desain Modern, Estetik & Beranimasi */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #F0F4F8 0%, #E2E8F0 100%);
+  min-height: 100vh;
+  color: #1E293B;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.wadah {
+  max-width: 760px;
+  margin: 44px auto;
+  padding: 0 20px;
+  animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.header-app {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.header-app h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0F172A 0%, #2563EB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.header-app p {
+  margin: 0;
+  color: #64748B;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.kartu {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kartu:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.09), 0 6px 14px -3px rgba(15, 23, 42, 0.04);
+}
+
+.kartu h2 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+
+.baris {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.input,
+.select {
+  padding: 11px 14px;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #F8FAFC;
+  color: #0F172A;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input:focus,
+.select:focus {
+  background: #FFFFFF;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.tombol {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.tombol:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.tombol:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tombol:disabled {
+  background: #CBD5E1;
+  color: #64748B;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.tombol-filter {
+  background: #F1F5F9;
+  color: #475569;
+  padding: 7px 14px;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.tombol-filter:hover:not(.aktif) {
+  background: #E2E8F0;
+  color: #0F172A;
+  box-shadow: none;
+}
+
+.tombol-filter.aktif {
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.tombol-hapus {
+  background: #FEF2F2;
+  color: #DC2626;
+  padding: 6px 12px;
+  font-size: 12px;
+  box-shadow: none;
+  border: 1px solid #FECACA;
+}
+
+.tombol-hapus:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+}
+
+.daftar-tugas {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.item-tugas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: all 0.2s ease;
+}
+
+.item-tugas:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  transform: translateX(3px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.item-tugas input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563EB;
+  cursor: pointer;
+}
+
+.item-tugas .judul-tugas {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1E293B;
+  transition: color 0.2s ease;
+}
+
+.item-tugas .selesai {
+  text-decoration: line-through;
+  color: #94A3B8;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.badge-Tinggi {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.badge-Sedang {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.badge-Rendah {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.galat {
+  color: #DC2626;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 8px 0 0;
+  animation: popIn 0.2s ease forwards;
+}
+
+.kosong {
+  text-align: center;
+  color: #64748B;
+  font-style: italic;
+  padding: 24px 0;
+  font-size: 14px;
+}
