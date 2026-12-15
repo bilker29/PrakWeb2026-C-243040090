@@ -37,6 +37,7 @@
   - [2. Tugas Terstruktur (Inventaris Perlengkapan UKM UNPAS)](#2-tugas-terstruktur-inventaris-perlengkapan-ukm-unpas)
   - [3. Evaluasi & Kepatuhan Rubrik Modul 4](#3-evaluasi--kepatuhan-rubrik-modul-4)
 - [Modul 5: Integrasi Database (ORM & CRUD)](#-modul-5-integrasi-database-orm--crud)
+- [Modul 6: Spec-Driven Vibe Coding & GitHub Workflow](#-modul-6-spec-driven-vibe-coding--github-workflow)
 - [Daftar Rencana Studi (KRS 2026 Ganjil)](#-daftar-rencana-studi-krs-2026-ganjil)
 - [Struktur Hierarki Direktori](#-struktur-hierarki-direktori)
 - [Panduan Menjalankan Aplikasi Secara Lokal](#-panduan-menjalankan-aplikasi-secara-lokal)
@@ -110,6 +111,16 @@ Aplikasi **TaskFlow Mahasiswa** berbasis **Next.js 16 (App Router)**, **TypeScri
   - **Update**: Edit detail tugas melalui modal interaktif serta toggle status selesai/belum selesai.
   - **Delete**: Menghapus tugas permanen dari database disertai `revalidatePath("/")`.
 - **Antarmuka & Statistik**: Ringkasan total tugas, tugas aktif, progress bar persentase penyelesaian dinamis, dan notifikasi toast.
+
+---
+
+## 📋 Modul 6: Spec-Driven Vibe Coding & GitHub Workflow
+Direktori kerja modul: [`praktikum-web-modul6/papan-kanban-mandiri/`](./praktikum-web-modul6/papan-kanban-mandiri/)
+
+Aplikasi **Papan Kanban Tugas Mandiri** berbasis **React 19** dan **Vite 8** yang dikembangkan menggunakan pendekatan **Spec-Driven Vibe Coding** (`PRD.md` & `RULES.md`), alur kerja kolaborasi **GitHub** (Feature Branch, Pull Request, & Merge Conflict Resolution), serta **Continuous Deployment** ke Vercel:
+- **Tambah Tugas Berprioritas (`TaskForm.jsx`)**: Input judul tugas (maks. 60 karakter) dengan pilihan prioritas `Rendah`, `Sedang`, dan `Tinggi`.
+- **Penyimpanan Otomatis**: Data tersimpan secara persisten di `localStorage` browser (`kanban-mandiri-tasks`).
+- **Standar Kualitas**: Menggunakan `oxlint` untuk analisis statis kode.
 
 ---
 
@@ -188,6 +199,14 @@ PrakWeb2026-C-243040090/
         └── app/
             ├── actions.ts             # Server Actions CRUD & revalidatePath
             └── page.tsx               # Halaman utama TaskFlow Mahasiswa
+│
+└── praktikum-web-modul6/              # Proyek Modul 6 (Spec-Driven Vibe Coding & GitHub Workflow)
+    └── papan-kanban-mandiri/          # Papan Kanban Tugas Mandiri (React 19 + Vite 8)
+        ├── PRD.md                     # Product Requirements Document
+        ├── RULES.md                   # Aturan & konvensi pengembangan
+        ├── README.md                  # Dokumentasi teknis Modul 6
+        ├── package.json               # Manifes dependensi & oxlint
+        └── src/                       # Komponen UI Papan Kanban (TaskForm.jsx, App.jsx)
 ```
 
 ---
@@ -198,9 +217,9 @@ PrakWeb2026-C-243040090/
 - [Node.js](https://nodejs.org/) (versi LTS v20.9.0 atau yang lebih baru)
 - npm (v10.x+)
 
-### Menjalankan Proyek Modul 1 & 2 (Vite):
+### Menjalankan Proyek Modul 1, 2, & 6 (Vite):
 ```bash
-cd praktikum-web-modul1   # atau praktikum-web-modul2
+cd praktikum-web-modul6/papan-kanban-mandiri   # atau praktikum-web-modul1 / praktikum-web-modul2
 npm install
 npm run dev
 ```
